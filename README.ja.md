@@ -4,7 +4,7 @@
 
 # ServerTransfer
 
-メニューから別のサーバーへ移動します。プロキシは要りません（Minecraft / Paper・Purpur 用）
+メニューから別のサーバーへ移動します。プロキシは不要です（Minecraft / Paper・Purpur 用）
 
 [![build](https://img.shields.io/github/actions/workflow/status/AxAce67/ServerTransfer/ci.yml?branch=main&label=build)](https://github.com/AxAce67/ServerTransfer/actions/workflows/ci.yml) [![release](https://img.shields.io/github/v/release/AxAce67/ServerTransfer?include_prereleases&label=release)](https://github.com/AxAce67/ServerTransfer/releases) [![Modrinth](https://img.shields.io/modrinth/dt/servertransfer?logo=modrinth&label=Modrinth&color=00AF5C)](https://modrinth.com/plugin/servertransfer) [![license](https://img.shields.io/github/license/AxAce67/ServerTransfer)](LICENSE)<br>
 ![Minecraft](https://img.shields.io/badge/Minecraft-1.20.5%E2%80%9326.3-62B47A) ![server](https://img.shields.io/badge/server-Paper%20%7C%20Purpur-1E88E5) ![Java](https://img.shields.io/badge/Java-21%2B-E76F00)
@@ -15,7 +15,7 @@
 
 ダウンロード: [Modrinth](https://modrinth.com/plugin/servertransfer) · [CraftShelf](https://shelf.aki.sh/p/servertransfer) · [GitHub Releases](https://github.com/AxAce67/ServerTransfer/releases)
 
-プレイヤーがメニューからサーバーを選ぶと、そのサーバーへ移動します。Minecraft の転送機能（1.20.5 以降）を使うので、BungeeCord や Velocity のようなプロキシは要りません。
+プレイヤーがメニューからサーバーを選ぶと、そのサーバーへ移動します。Minecraft の転送機能（1.20.5 以降）を使うので、BungeeCord や Velocity のようなプロキシは不要です。
 
 ## できること
 
@@ -24,12 +24,12 @@
 - 応答のないサーバーへは移動させません
 - `/st <サーバー>` でメニューを開かずに移動できます。`/st send` を使えば、NPC やコマンドブロックからも移動させられます
 - サーバーの追加、削除、並べ替えはゲームの中でできます
-- メニューを開くアイテムをホットバーに配れます（標準はオフ）
+- メニューを開くアイテムをホットバーに配れます（初期設定はオフ）
 - 権限を付けたサーバーは、その権限がない人のメニューに出ません
 
-## はじめかた
+## はじめ方
 
-**移動先のサーバーは、どれも `server.properties` に `accepts-transfers=true` が必要です。** ないと、プレイヤーはエラーで切断されます。このプラグインを入れるサーバーには要りません。
+**移動先のサーバーは、どれも `server.properties` に `accepts-transfers=true` が必要です。** これがないと、プレイヤーはエラーで切断されます。このプラグインを入れる側のサーバーには不要です。
 
 1. jar を `plugins/` に入れてサーバーを起動します。
 2. アイコンにしたいアイテムを手に持って、`/st add lobby lobby.example.com` のように打ちます。ポートは `ホスト:ポート` の形で書けます。
@@ -53,7 +53,7 @@
 | `/st reload` | `servertransfer.admin` | 設定とメッセージを再読み込み |
 
 `servertransfer.use` は全員、`servertransfer.admin` は OP に付きます。
-`servertransfer.bypass`（標準では誰にも付きません）があると、カウントダウンと待ち時間がなくなります。
+`servertransfer.bypass`（初期設定では誰にも付きません）があると、カウントダウンと待ち時間がなくなります。
 `permission` を設定したサーバーは、その権限がないプレイヤーには表示されません。
 
 ## 設定
