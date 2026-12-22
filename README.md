@@ -4,7 +4,7 @@
 
 # ServerTransfer
 
-A server selector for Minecraft that moves players with the transfer packet, no proxy needed
+Move players to other servers from a menu, no proxy needed (Minecraft, Paper / Purpur)
 
 [![build](https://img.shields.io/github/actions/workflow/status/AxAce67/ServerTransfer/ci.yml?branch=main&label=build)](https://github.com/AxAce67/ServerTransfer/actions/workflows/ci.yml) [![release](https://img.shields.io/github/v/release/AxAce67/ServerTransfer?include_prereleases&label=release)](https://github.com/AxAce67/ServerTransfer/releases) [![Modrinth](https://img.shields.io/modrinth/dt/servertransfer?logo=modrinth&label=Modrinth&color=00AF5C)](https://modrinth.com/plugin/servertransfer) [![license](https://img.shields.io/github/license/AxAce67/ServerTransfer)](LICENSE)<br>
 ![Minecraft](https://img.shields.io/badge/Minecraft-1.20.5%E2%80%9326.3-62B47A) ![server](https://img.shields.io/badge/server-Paper%20%7C%20Purpur-1E88E5) ![Java](https://img.shields.io/badge/Java-21%2B-E76F00)
@@ -13,42 +13,31 @@ A server selector for Minecraft that moves players with the transfer packet, no 
 
 </div>
 
-Download: [Modrinth](https://modrinth.com/plugin/servertransfer) · [GitHub Releases](https://github.com/AxAce67/ServerTransfer/releases)
+Download: [Modrinth](https://modrinth.com/plugin/servertransfer) · [CraftShelf](https://shelf.aki.sh/en/p/servertransfer) · [GitHub Releases](https://github.com/AxAce67/ServerTransfer/releases)
 
-A server selector plugin for Minecraft servers (Paper / Purpur). Players pick a server from a menu and are moved there with Minecraft's
-transfer packet (1.20.5+), with no proxy needed.
+Players pick a server from a menu and are moved there. It uses Minecraft's own transfer feature (1.20.5 and newer), so you do not need a proxy such as BungeeCord or Velocity.
 
-- Menu with each server's online status, player count and ping
-- Countdown before the move, cancelled by moving or taking damage; cooldown between moves
-- Refuses to send players to a server that does not answer
-- `/st <server>` and `/st send <player|@a> <server>` for direct moves, e.g. from NPCs or command blocks
-- Optional hotbar item that opens the menu
-- Add, remove and arrange servers in game
-- MiniMessage or `&` colour codes; English and Japanese, per player
+## Features
 
-## Requirements
-
-- Paper 1.20.5 – 26.x, or a fork such as Purpur. Spigot and Folia are not supported.
-- Java 21 or newer (whatever your Paper version needs)
-- **Every target server needs `accepts-transfers=true` in `server.properties`**, otherwise the player is
-  disconnected with an error. The server running this plugin does not need it.
-
-Players arrive on the target server as a new connection, so their inventory and position there are that
-server's own. The target can be any server that accepts transfers, including a proxy (Velocity
-`accepts-transfers = true`).
+- The menu shows whether each server is online, how many players it has, and its ping
+- A 3-second countdown runs before the move. Moving or taking damage cancels it
+- Players are not sent to a server that does not answer
+- `/st <server>` moves you without the menu. `/st send` works from NPCs and command blocks too
+- Add, remove and arrange servers in the game
+- An item in the hotbar can open the menu (off by default)
+- Give a server a permission, and players without it do not see it in the menu
 
 ## Getting started
 
+**Every server that players are sent to needs `accepts-transfers=true` in `server.properties`.** Without it they are disconnected with an error. The server with this plugin does not need it.
+
 1. Put the jar in `plugins/` and start the server.
-2. Add a server, holding the item you want as its icon:
-   `/st add lobby lobby.example.com` (or `host:port`)
-3. Type `/st` to open the menu. Arrange it with `/st edit`, and change names and descriptions in
-   `plugins/ServerTransfer/config.yml`, then `/st reload`.
+2. Hold the item you want as the icon and type, for example, `/st add lobby lobby.example.com`. Write `host:port` if you need a port.
+3. Open the menu with `/st`. Arrange it with `/st edit`. Change names and descriptions in `plugins/ServerTransfer/config.yml`, then run `/st reload`.
 
-Upgrading from 1.x: the old `config.yml` is converted automatically on first start and kept as
-`config-1.x.yml`.
+Players join the other server as a new connection, so their items and position are the ones they have there.
 
-## Commands
+## Commands and permissions
 
 `/st` is short for `/servertransfer`.
 
@@ -69,35 +58,27 @@ A server with a `permission` is hidden from players without it.
 
 ## Configuration
 
+These are in `plugins/ServerTransfer/config.yml`, with comments.
+
+| Option | Default | |
+|---|---|---|
+| `language` | `auto` | Language of the messages. `auto` is the language of each player's game |
+| `menu.title` | | Title of the menu |
+| `menu.rows` | `1` | Rows of the menu (1 to 6). It grows if a server does not fit |
+| `menu.filler` | none | Item for empty slots, e.g. `GRAY_STAINED_GLASS_PANE` |
+| `menu.show-status`, `menu.show-players` | `true` | Show whether servers are online, and their players |
+| `status.refresh-seconds` | `5` | How long a result is used again |
+| `status.timeout-ms` | `1500` | How long to wait for an answer, in milliseconds |
+| `transfer.countdown-seconds` | `3` | Seconds before the move. `0` for at once |
+| `transfer.cancel-on-move`, `transfer.cancel-on-damage` | `true` | Cancel when the player moves or takes damage |
+| `transfer.check-online` | `true` | Check for an answer first, and do not move players without one |
+| `transfer.cooldown-seconds` | `3` | Seconds before the next move |
+| `join-item.enabled` | `false` | Give out an item that opens the menu. Its type, slot and name are under `join-item` too |
+| `servers.<ID>` | | `address`, `name`, `icon`, `slot`, `lore`, `permission` |
+
+A server looks like this. Names and lore can use `{online}`, `{max}` (most players) and `{ping}`.
+
 ```yaml
-language: auto          # auto (each player's game language), en, ja
-
-menu:
-  title: "<dark_gray>Server Selector"
-  rows: 1               # 1-6, grows when a slot does not fit
-  filler: ""            # e.g. GRAY_STAINED_GLASS_PANE
-  show-status: true
-  show-players: true
-
-status:
-  refresh-seconds: 5
-  timeout-ms: 1500
-
-transfer:
-  countdown-seconds: 3  # 0 = immediately
-  cancel-on-move: true
-  cancel-on-damage: true
-  check-online: true
-  cooldown-seconds: 3
-
-join-item:
-  enabled: false
-  material: COMPASS
-  slot: 8
-  name: "<aqua><bold>Server Menu</bold> <gray>(Right click)"
-  lore: []
-  locked: true          # cannot be dropped or moved, kept on death
-
 servers:
   lobby:
     address: "lobby.example.com"
@@ -106,19 +87,28 @@ servers:
     slot: 0
     lore:
       - "<gray>Players: {online}/{max}"
-      - "<yellow>Click to join"
-    permission: ""
+    permission: ""        # if set, players without it do not see this server
 ```
 
-Names and lore accept the placeholders `{online}`, `{max}` and `{ping}`.
+To change messages, create `plugins/ServerTransfer/lang/messages_en.properties` with only the ones you want to change.
+They are listed in [messages.properties](src/main/resources/lang/messages.properties).
 
-Addresses are sent to the player as written, so the client looks up SRV records itself and proxies or
-hosts that route by hostname keep working. For the status ping the plugin resolves SRV records the same
-way the client does.
+## Addresses and proxies
 
-To change messages, create `plugins/ServerTransfer/lang/messages_en.properties` (or `messages_ja`) with
-only the keys you want to change. The keys are in
-[messages.properties](src/main/resources/lang/messages.properties).
+Addresses are sent to the player as you write them. The player's Minecraft looks up SRV records itself, so proxies and hosts that
+route by hostname work. The status check looks up SRV records the same way.
+
+The other server can also be a proxy. On Velocity, set `accepts-transfers = true`.
+
+## Updating from 1.x
+
+Just replace the jar. The old `config.yml` is converted on the first start and kept as `config-1.x.yml`.
+
+## Requirements
+
+- Paper 1.20.5 to 26.3, or a fork such as Purpur. It does not run on Spigot or Folia
+- Java 21 or newer
+- Messages are in English and Japanese, in the language of each player's game
 
 ## Building
 

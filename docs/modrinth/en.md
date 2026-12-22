@@ -1,0 +1,42 @@
+Players pick a server from a menu and are moved there. It uses Minecraft's own transfer feature (1.20.5 and newer), so you do not need a proxy such as BungeeCord or Velocity.
+
+## Features
+
+- The menu shows whether each server is online, how many players it has, and its ping
+- A 3-second countdown runs before the move. Moving or taking damage cancels it
+- Players are not sent to a server that does not answer
+- `/st <server>` moves you without the menu. `/st send` works from NPCs and command blocks too
+- Add, remove and arrange servers in the game
+- An item in the hotbar can open the menu (off by default)
+- Give a server a permission, and players without it do not see it in the menu
+
+## Getting started
+
+**Every server that players are sent to needs `accepts-transfers=true` in `server.properties`.** Without it they are disconnected with an error. The server with this plugin does not need it.
+
+1. Put the jar in `plugins/` and start the server.
+2. Hold the item you want as the icon and type, for example, `/st add lobby lobby.example.com`. Write `host:port` if you need a port.
+3. Open the menu with `/st`. Arrange it with `/st edit`. Change names and descriptions in `plugins/ServerTransfer/config.yml`, then run `/st reload`.
+
+Players join the other server as a new connection, so their items and position are the ones they have there.
+
+## Commands
+
+| Command | |
+|---|---|
+| `/st` | Open the menu |
+| `/st <server>` | Move to that server |
+| `/st list` | List the servers. Click one to move |
+| `/st send <player\|@a> <server>` | Move other players (admins) |
+| `/st add <id> <address>` | Add a server (admins) |
+| `/st edit` | Drag the icons into place (admins) |
+
+The other commands, the permissions and the settings are in the [README](https://github.com/AxAce67/ServerTransfer#readme).
+
+## Requirements
+
+- Paper 1.20.5 to 26.3, or a fork such as Purpur. It does not run on Spigot or Folia
+- Java 21 or newer
+- Messages are in English and Japanese, in the language of each player's game
+
+If something is wrong, please report it on [GitHub](https://github.com/AxAce67/ServerTransfer/issues).
