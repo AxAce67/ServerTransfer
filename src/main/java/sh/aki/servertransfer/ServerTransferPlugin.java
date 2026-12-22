@@ -4,6 +4,7 @@ import org.bukkit.Material;
 import org.bukkit.NamespacedKey;
 import org.bukkit.command.PluginCommand;
 import org.bukkit.configuration.ConfigurationSection;
+import org.bukkit.configuration.InvalidConfigurationException;
 import org.bukkit.configuration.file.FileConfiguration;
 import org.bukkit.configuration.file.YamlConfiguration;
 import org.bukkit.plugin.java.JavaPlugin;
@@ -80,6 +81,8 @@ public final class ServerTransferPlugin extends JavaPlugin {
     public boolean load() {
         try {
             saveDefaultConfig();
+            // reloadConfig would take a file with a mistake in it for an empty one.
+            new YamlConfiguration().load(new File(getDataFolder(), "config.yml"));
             migrateIfNeeded();
             reloadConfig();
             PluginConfig parsed = PluginConfig.parse(getConfig(), ServerTransferPlugin::isItem);
@@ -90,16 +93,18 @@ public final class ServerTransferPlugin extends JavaPlugin {
             statuses.setTimeout(parsed.status().timeoutMs());
             statuses.clear();
             return true;
-        } catch (IOException | RuntimeException e) {
+        } catch (IOException | InvalidConfigurationException | RuntimeException e) {
             getLogger().severe("Could not load the configuration: " + e);
-            return settings != null;
+            return false;
         }
     }
 
-    public void reload() {
+    /** False when a file could not be read; the settings from before stay in use then. */
+    public boolean reload() {
         menus.closeAll();
-        load();
+        boolean ok = load();
         getServer().getOnlinePlayers().forEach(joinItems::apply);
+        return ok;
     }
 
     private void migrateIfNeeded() throws IOException {
@@ -123,9 +128,12 @@ public final class ServerTransferPlugin extends JavaPlugin {
         return m != null && m.isItem() && !m.isAir();
     }
 
-    // Config changes made in game
+    // Config changes made in game. Each returns false, with nothing changed, when config.yml cannot be read or written.
 
-    public void addServer(String id, String address, String icon, int slot) {
+    public boolean addServer(String id, String address, String icon, int slot) {
+        if (!load()) {
+            return false;
+        }
         FileConfiguration c = getConfig();
         String base = "servers." + id + ".";
         c.set(base + "address", address);
@@ -135,15 +143,21 @@ public final class ServerTransferPlugin extends JavaPlugin {
             c.set(base + "slot", slot);
         }
         c.set(base + "lore", List.of("<yellow>Click to join"));
-        saveAndReload();
+        return saveAndReload();
     }
 
-    public void removeServer(String id) {
+    public boolean removeServer(String id) {
+        if (!load()) {
+            return false;
+        }
         getConfig().set("servers." + id, null);
-        saveAndReload();
+        return saveAndReload();
     }
 
-    public void saveLayout(int rows, Map<String, Integer> slots) {
+    public boolean saveLayout(int rows, Map<String, Integer> slots) {
+        if (!load()) {
+            return false;
+        }
         FileConfiguration c = getConfig();
         c.set("menu.rows", rows);
         ConfigurationSection servers = c.getConfigurationSection("servers");
@@ -154,12 +168,18 @@ public final class ServerTransferPlugin extends JavaPlugin {
                 }
             });
         }
-        saveAndReload();
+        return saveAndReload();
     }
 
-    private void saveAndReload() {
-        saveConfig();
-        reload();
+    private boolean saveAndReload() {
+        try {
+            getConfig().save(new File(getDataFolder(), "config.yml"));
+        } catch (IOException e) {
+            getLogger().severe("Could not save config.yml: " + e);
+            reload();
+            return false;
+        }
+        return reload();
     }
 
     /** Runs on the main thread, unless the plugin was disabled in the meantime. */

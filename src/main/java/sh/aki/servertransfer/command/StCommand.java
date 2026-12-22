@@ -71,7 +71,10 @@ public final class StCommand implements TabExecutor {
             case "remove" -> remove(sender, args);
             case "edit" -> edit(sender, args);
             case "reload" -> {
-                plugin.reload();
+                if (!plugin.reload()) {
+                    plugin.messages().send(sender, "error.config");
+                    return true;
+                }
                 int warnings = plugin.settings().warnings().size();
                 m.send(sender, warnings == 0 ? "reload.done" : "reload.warnings", plugin.settings().servers().size(),
                         warnings);
@@ -210,7 +213,10 @@ public final class StCommand implements TabExecutor {
                 icon = hand.getType().name();
             }
         }
-        plugin.addServer(id, args[2], icon, slot);
+        if (!plugin.addServer(id, args[2], icon, slot)) {
+            plugin.messages().send(sender, "error.config");
+            return;
+        }
         m.send(sender, "add.done", id, args[2]);
     }
 
@@ -225,7 +231,10 @@ public final class StCommand implements TabExecutor {
             m.send(sender, "error.unknown-server", args[1]);
             return;
         }
-        plugin.removeServer(server.get().id());
+        if (!plugin.removeServer(server.get().id())) {
+            plugin.messages().send(sender, "error.config");
+            return;
+        }
         m.send(sender, "remove.done", server.get().id());
     }
 

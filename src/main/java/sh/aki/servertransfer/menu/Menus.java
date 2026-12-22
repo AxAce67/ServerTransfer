@@ -177,8 +177,8 @@ public final class Menus implements Listener {
         inv.clear();
         plugin.sync(() -> {
             removeEditorIcons(player);
-            plugin.saveLayout(holder.rows, slots);
-            plugin.messages().send(player, "editor.saved");
+            boolean saved = plugin.saveLayout(holder.rows, slots);
+            plugin.messages().send(player, saved ? "editor.saved" : "error.config");
         });
     }
 
