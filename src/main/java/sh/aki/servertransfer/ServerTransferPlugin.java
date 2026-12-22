@@ -8,6 +8,7 @@ import org.bukkit.configuration.InvalidConfigurationException;
 import org.bukkit.configuration.file.FileConfiguration;
 import org.bukkit.configuration.file.YamlConfiguration;
 import org.bukkit.plugin.java.JavaPlugin;
+import sh.aki.servertransfer.bstats.Metrics;
 import sh.aki.servertransfer.command.StCommand;
 import sh.aki.servertransfer.config.ConfigMigrator;
 import sh.aki.servertransfer.config.PluginConfig;
@@ -62,6 +63,7 @@ public final class ServerTransferPlugin extends JavaPlugin {
 
         getServer().getScheduler().runTaskTimer(this, menus::tick, 20L, 20L);
         getServer().getOnlinePlayers().forEach(joinItems::apply);
+        new Metrics(this, 36201);
     }
 
     @Override

@@ -109,6 +109,7 @@ jar を入れ替えるだけです。古い `config.yml` は最初の起動で�
 - Paper 1.20.5〜26.3、または Purpur などの派生版。Spigot と Folia では動きません
 - Java 21 以降
 - メッセージは日本語と英語。プレイヤーのゲームの言語に合わせます
+- サーバーのバージョンや人数などの統計を、匿名で [bStats](https://bstats.org) に送ります。止めるには `plugins/bStats/config.yml` で `enabled: false` にします
 
 ## ビルド
 

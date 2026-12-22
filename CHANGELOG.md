@@ -5,6 +5,7 @@ All notable changes to this project are documented here. Versions follow
 
 ## Unreleased
 
+- Sends anonymous usage statistics to bStats; turn it off in `plugins/bStats/config.yml`
 - Fixed: with a mistake in `config.yml`, `/st add`, `/st remove` and `/st edit` overwrote the file and lost every server;
   now nothing is changed and you are told
 - Fixed: changes made by hand in `config.yml` but not loaded yet are kept by those commands
