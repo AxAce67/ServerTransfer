@@ -17,6 +17,8 @@ Download: [Modrinth](https://modrinth.com/plugin/servertransfer) · [CraftShelf]
 
 Players pick a server from a menu and are moved there. It uses Minecraft's own transfer feature (1.20.5 and newer), so you do not need a proxy such as BungeeCord or Velocity.
 
+<img src=".github/images/en/menu.jpg" width="100%" alt="The server menu">
+
 ## Features
 
 - The menu shows whether each server is online, how many players it has, and its ping
