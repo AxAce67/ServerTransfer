@@ -1,10 +1,28 @@
 Players pick a server from a menu and are moved there. It uses Minecraft's own transfer feature (1.20.5 and newer), so you do not need a proxy such as BungeeCord or Velocity.
 
+## How a move works
+
+### Pick a server
+
+Open the menu with `/st` and pick one. `/st list` shows the servers in chat, and clicking one takes you there.
+
+![The servers listed in chat](https://shelf.aki.sh/media/34d43086d1243f00538ee9851546b18a68256be8149b5c855f3a0ba773bbeeeb)
+
+### Move
+
+![The countdown before a move](https://shelf.aki.sh/media/f476d7f44844dee81a68a324171486392fd18da176ecf630c7da761394b85474)
+
+A 3-second countdown runs before the move. Moving or taking damage cancels it. Players are not sent to a server that does not answer.
+
+### Arrange the menu
+
+![Arranging the menu](https://shelf.aki.sh/media/b06503d3b494fa8559edead6677074e4737ff16a249092623c5e775e4056b435)
+
+Admins drag the icons into place with `/st edit`. Closing it saves.
+
 ## Features
 
 - The menu shows whether each server is online, how many players it has, and its ping
-- A 3-second countdown runs before the move. Moving or taking damage cancels it
-- Players are not sent to a server that does not answer
 - `/st <server>` moves you without the menu. `/st send` works from NPCs and command blocks too
 - Add, remove and arrange servers in the game
 - An item in the hotbar can open the menu (off by default)
