@@ -1,10 +1,12 @@
 package sh.aki.servertransfer.menu;
 
+import com.google.common.collect.ImmutableMultimap;
 import net.kyori.adventure.text.Component;
 import org.bukkit.Material;
 import org.bukkit.command.CommandSender;
 import org.bukkit.inventory.ItemFlag;
 import org.bukkit.inventory.ItemStack;
+import org.bukkit.inventory.meta.ItemMeta;
 import sh.aki.servertransfer.config.PluginConfig;
 import sh.aki.servertransfer.config.ServerEntry;
 import sh.aki.servertransfer.i18n.Messages;
@@ -41,7 +43,7 @@ final class Icons {
                 lore.add(Text.item(statusLine(status, menu.showPlayers(), m, viewer)));
             }
             meta.lore(lore);
-            meta.addItemFlags(ItemFlag.values());
+            hideDetails(meta);
         });
         return item;
     }
@@ -58,11 +60,17 @@ final class Icons {
                 : m.get(viewer, "menu.status.online");
     }
 
+    /** Without modifiers of its own, an item from before 1.21.5 shows its attack damage despite the flag. */
+    private static void hideDetails(ItemMeta meta) {
+        meta.setAttributeModifiers(ImmutableMultimap.of());
+        meta.addItemFlags(ItemFlag.values());
+    }
+
     static ItemStack filler(String material) {
         ItemStack item = new ItemStack(Objects.requireNonNull(Material.matchMaterial(material)));
         item.editMeta(meta -> {
             meta.displayName(Component.space());
-            meta.addItemFlags(ItemFlag.values());
+            hideDetails(meta);
         });
         return item;
     }

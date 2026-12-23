@@ -75,6 +75,11 @@ public record ServerAddress(String host, int port, boolean portGiven) {
         return host.contains(":") || host.matches("\\d{1,3}(\\.\\d{1,3}){3}");
     }
 
+    /** The computer it is used on: for a player, their own. */
+    public boolean isLoopback() {
+        return host.equals("localhost") || host.equals("::1") || (isIpLiteral() && host.startsWith("127."));
+    }
+
     @Override
     public String toString() {
         String h = host.contains(":") ? "[" + host + "]" : host;

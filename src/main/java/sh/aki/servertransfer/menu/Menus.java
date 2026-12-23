@@ -76,7 +76,9 @@ public final class Menus implements Listener {
         }
         slots.values().forEach(s -> render(holder, s, player));
         closeTracked(player);
-        player.openInventory(inv);
+        if (player.openInventory(inv) == null) {
+            return; // another plugin did not let it open
+        }
         openMenus.add(holder);
         refresh(holder, true);
     }
@@ -140,7 +142,9 @@ public final class Menus implements Listener {
             inv.setItem(inv.firstEmpty(), editorIcon(s, player));
         }
         closeTracked(player);
-        player.openInventory(inv);
+        if (player.openInventory(inv) == null) {
+            return;
+        }
         openEditors.add(holder);
         plugin.messages().send(player, "editor.hint");
     }
@@ -179,8 +183,8 @@ public final class Menus implements Listener {
         inv.clear();
         plugin.sync(() -> {
             removeEditorIcons(player);
-            boolean saved = plugin.saveLayout(holder.rows, slots);
-            plugin.messages().send(player, saved ? "editor.saved" : "error.config");
+            ServerTransferPlugin.Edit result = plugin.saveLayout(holder.rows, slots);
+            plugin.messages().send(player, result == ServerTransferPlugin.Edit.DONE ? "editor.saved" : "error.config");
         });
     }
 
@@ -267,6 +271,9 @@ public final class Menus implements Listener {
         for (EditorHolder h : List.copyOf(openEditors)) {
             Player p = Bukkit.getPlayer(h.viewer);
             if (p != null) {
+                if (!plugin.isEnabled()) {
+                    removeEditorIcons(p); // the close event no longer reaches this plugin
+                }
                 p.closeInventory();
             }
         }

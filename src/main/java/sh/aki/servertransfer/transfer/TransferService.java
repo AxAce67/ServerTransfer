@@ -3,6 +3,7 @@ package sh.aki.servertransfer.transfer;
 import net.kyori.adventure.key.Key;
 import net.kyori.adventure.sound.Sound;
 import net.kyori.adventure.text.Component;
+import org.bukkit.Location;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.EventPriority;
@@ -20,6 +21,7 @@ import sh.aki.servertransfer.text.Text;
 
 import java.util.HashMap;
 import java.util.Map;
+import java.util.Objects;
 import java.util.UUID;
 
 /** Ping check, countdown and the transfer itself. One pending transfer per player. */
@@ -101,7 +103,13 @@ public final class TransferService implements Listener {
             return;
         }
         int[] left = {seconds};
+        Location from = player.getLocation().toBlockLocation();
         p.countdown = plugin.getServer().getScheduler().runTaskTimer(plugin, () -> {
+            // Teleports and minecarts move a player without a move event.
+            if (plugin.settings().transfer().cancelOnMove() && !sameBlock(from, player.getLocation())) {
+                cancel(player, "transfer.cancelled-move");
+                return;
+            }
             if (left[0] <= 0) {
                 transfer(player, p);
                 return;
@@ -110,6 +118,11 @@ public final class TransferService implements Listener {
             sound(player, "block.note_block.hat", 1.2f);
             left[0]--;
         }, 0L, 20L);
+    }
+
+    private static boolean sameBlock(Location a, Location b) {
+        return a.getBlockX() == b.getBlockX() && a.getBlockY() == b.getBlockY() && a.getBlockZ() == b.getBlockZ()
+                && Objects.equals(a.getWorld(), b.getWorld());
     }
 
     private void transfer(Player player, Pending p) {

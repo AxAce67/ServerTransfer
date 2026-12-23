@@ -52,7 +52,7 @@ public final class Messages {
             }
             tables.put(lang, table);
         }
-        String lang = language == null ? "auto" : language.trim().toLowerCase(Locale.ROOT);
+        String lang = language == null ? "auto" : language.trim().toLowerCase(Locale.ROOT).split("[_-]", 2)[0]; // ja_JP is ja
         return new Messages(tables, lang);
     }
 

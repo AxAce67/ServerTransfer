@@ -1,7 +1,12 @@
 package sh.aki.servertransfer.item;
 
 import org.bukkit.Material;
+import org.bukkit.entity.AbstractVillager;
+import org.bukkit.entity.Entity;
+import org.bukkit.entity.HumanEntity;
+import org.bukkit.entity.Interaction;
 import org.bukkit.entity.Player;
+import org.bukkit.entity.Vehicle;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.EventPriority;
 import org.bukkit.event.Listener;
@@ -9,7 +14,9 @@ import org.bukkit.event.block.Action;
 import org.bukkit.event.entity.PlayerDeathEvent;
 import org.bukkit.event.inventory.InventoryClickEvent;
 import org.bukkit.event.inventory.InventoryDragEvent;
+import org.bukkit.event.player.PlayerArmorStandManipulateEvent;
 import org.bukkit.event.player.PlayerDropItemEvent;
+import org.bukkit.event.player.PlayerInteractEntityEvent;
 import org.bukkit.event.player.PlayerInteractEvent;
 import org.bukkit.event.player.PlayerJoinEvent;
 import org.bukkit.event.player.PlayerRespawnEvent;
@@ -106,6 +113,24 @@ public final class JoinItems implements Listener {
         }
     }
 
+    /** Item frames, allays and many animals would take it. Trading, riding and talking to NPCs still work. */
+    @EventHandler(priority = EventPriority.HIGHEST, ignoreCancelled = true)
+    public void onUseOnEntity(PlayerInteractEntityEvent event) {
+        Entity e = event.getRightClicked();
+        if (locked() && isJoinItem(event.getPlayer().getInventory().getItem(event.getHand()))
+                && !(e instanceof AbstractVillager || e instanceof Vehicle || e instanceof HumanEntity
+                || e instanceof Interaction)) {
+            event.setCancelled(true);
+        }
+    }
+
+    @EventHandler(ignoreCancelled = true)
+    public void onArmorStand(PlayerArmorStandManipulateEvent event) {
+        if (locked() && isJoinItem(event.getPlayerItem())) {
+            event.setCancelled(true);
+        }
+    }
+
     @EventHandler(ignoreCancelled = true)
     public void onDrop(PlayerDropItemEvent event) {
         if (locked() && isJoinItem(event.getItemDrop().getItemStack())) {
@@ -141,8 +166,6 @@ public final class JoinItems implements Listener {
 
     @EventHandler
     public void onDeath(PlayerDeathEvent event) {
-        if (locked()) {
-            event.getDrops().removeIf(this::isJoinItem);
-        }
+        event.getDrops().removeIf(this::isJoinItem); // a new one is given on respawn
     }
 }

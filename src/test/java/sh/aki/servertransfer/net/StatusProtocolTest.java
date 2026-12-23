@@ -12,11 +12,13 @@ import java.net.InetSocketAddress;
 import java.net.ServerSocket;
 import java.net.Socket;
 import java.nio.charset.StandardCharsets;
+import java.time.Duration;
 import java.util.concurrent.atomic.AtomicReference;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.junit.jupiter.api.Assertions.assertTimeoutPreemptively;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 class StatusProtocolTest {
@@ -111,6 +113,28 @@ class StatusProtocolTest {
             port = s.getLocalPort();
         }
         assertFalse(StatusPinger.ping(ServerAddress.parse("127.0.0.1:" + port), 500).online());
+    }
+
+    /** One byte at a time keeps every single read in time; the answer as a whole must still be. */
+    @Test
+    void answerThatNeverEndsIsOffline() throws Exception {
+        try (ServerSocket server = new ServerSocket(0, 1, InetAddress.getLoopbackAddress())) {
+            Thread t = new Thread(() -> {
+                try (Socket c = server.accept()) {
+                    c.getOutputStream().write(new byte[]{(byte) 0xff, 0x7f, 0, (byte) 0xfa, 0x7f});
+                    while (true) {
+                        c.getOutputStream().write(' ');
+                        Thread.sleep(50);
+                    }
+                } catch (IOException | InterruptedException ignored) {
+                    // the other side gave up
+                }
+            });
+            t.setDaemon(true);
+            t.start();
+            assertTimeoutPreemptively(Duration.ofSeconds(5), () -> assertFalse(
+                    StatusPinger.ping(ServerAddress.parse("127.0.0.1:" + server.getLocalPort()), 300).online()));
+        }
     }
 
     private static void respond(OutputStream out, String json) throws IOException {

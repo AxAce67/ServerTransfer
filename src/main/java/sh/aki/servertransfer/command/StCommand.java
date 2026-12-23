@@ -76,7 +76,7 @@ public final class StCommand implements TabExecutor {
                     return true;
                 }
                 int warnings = plugin.settings().warnings().size();
-                m.send(sender, warnings == 0 ? "reload.done" : "reload.warnings", plugin.settings().servers().size(),
+                plugin.messages().send(sender, warnings == 0 ? "reload.done" : "reload.warnings", plugin.settings().servers().size(),
                         warnings);
             }
             default -> join(sender, args[0]);
@@ -112,7 +112,7 @@ public final class StCommand implements TabExecutor {
         List<ServerEntry> servers = config.servers().stream()
                 .filter(s -> !(sender instanceof Player p) || Menus.canSee(p, s)).toList();
         if (servers.isEmpty()) {
-            m.send(sender, "menu.no-servers");
+            m.send(sender, config.servers().isEmpty() ? "menu.no-servers" : "menu.no-visible");
             return;
         }
         List<CompletableFuture<ServerStatus>> pings = servers.stream()
@@ -183,12 +183,9 @@ public final class StCommand implements TabExecutor {
             m.send(sender, "add.bad-id", id);
             return;
         }
-        if (plugin.settings().server(id).isPresent()) {
-            m.send(sender, "add.exists", id);
-            return;
-        }
+        ServerAddress address;
         try {
-            ServerAddress.parse(args[2]);
+            address = ServerAddress.parse(args[2]);
         } catch (IllegalArgumentException e) {
             m.send(sender, "add.bad-address", args[2], e.getMessage());
             return;
@@ -200,11 +197,6 @@ public final class StCommand implements TabExecutor {
                 m.send(sender, "add.bad-slot", args[3]);
                 return;
             }
-            int wanted = slot;
-            if (plugin.settings().servers().stream().anyMatch(s -> s.slot() == wanted)) {
-                m.send(sender, "add.slot-used", slot);
-                return;
-            }
         }
         String icon = "GRASS_BLOCK";
         if (sender instanceof Player p) {
@@ -213,11 +205,18 @@ public final class StCommand implements TabExecutor {
                 icon = hand.getType().name();
             }
         }
-        if (!plugin.addServer(id, args[2], icon, slot)) {
-            plugin.messages().send(sender, "error.config");
-            return;
+        switch (plugin.addServer(id, args[2], icon, slot)) {
+            case EXISTS -> m.send(sender, "add.exists", id);
+            case SLOT_USED -> m.send(sender, "add.slot-used", slot);
+            case FULL -> m.send(sender, "add.full");
+            case DONE -> {
+                m.send(sender, "add.done", id, args[2]);
+                if (address.isLoopback()) {
+                    m.send(sender, "add.loopback", args[2]);
+                }
+            }
+            default -> m.send(sender, "error.config");
         }
-        m.send(sender, "add.done", id, args[2]);
     }
 
     private void remove(CommandSender sender, String[] args) {
@@ -226,16 +225,11 @@ public final class StCommand implements TabExecutor {
             m.send(sender, "usage.remove");
             return;
         }
-        Optional<ServerEntry> server = plugin.settings().server(args[1]);
-        if (server.isEmpty()) {
-            m.send(sender, "error.unknown-server", args[1]);
-            return;
+        switch (plugin.removeServer(args[1])) {
+            case UNKNOWN -> m.send(sender, "error.unknown-server", args[1]);
+            case DONE -> m.send(sender, "remove.done", args[1]);
+            default -> m.send(sender, "error.config");
         }
-        if (!plugin.removeServer(server.get().id())) {
-            plugin.messages().send(sender, "error.config");
-            return;
-        }
-        m.send(sender, "remove.done", server.get().id());
     }
 
     private void edit(CommandSender sender, String[] args) {

@@ -5,7 +5,6 @@ import org.bukkit.NamespacedKey;
 import org.bukkit.command.PluginCommand;
 import org.bukkit.configuration.ConfigurationSection;
 import org.bukkit.configuration.InvalidConfigurationException;
-import org.bukkit.configuration.file.FileConfiguration;
 import org.bukkit.configuration.file.YamlConfiguration;
 import org.bukkit.plugin.java.JavaPlugin;
 import sh.aki.servertransfer.bstats.Metrics;
@@ -44,7 +43,7 @@ public final class ServerTransferPlugin extends JavaPlugin {
     public void onEnable() {
         editorKey = new NamespacedKey(this, "editor_server");
         joinItemKey = new NamespacedKey(this, "join_item");
-        statuses = new StatusService(4, 1500);
+        statuses = new StatusService(1500);
         if (!load()) {
             getServer().getPluginManager().disablePlugin(this);
             return;
@@ -87,7 +86,7 @@ public final class ServerTransferPlugin extends JavaPlugin {
             new YamlConfiguration().load(new File(getDataFolder(), "config.yml"));
             migrateIfNeeded();
             reloadConfig();
-            PluginConfig parsed = PluginConfig.parse(getConfig(), ServerTransferPlugin::isItem);
+            PluginConfig parsed = parse(getConfig());
             Messages loaded = Messages.load(parsed.language(), getDataFolder().toPath().resolve("lang"));
             parsed.warnings().forEach(w -> getLogger().warning("config.yml: " + w));
             settings = parsed;
@@ -130,13 +129,26 @@ public final class ServerTransferPlugin extends JavaPlugin {
         return m != null && m.isItem() && !m.isAir();
     }
 
-    // Config changes made in game. Each returns false, with nothing changed, when config.yml cannot be read or written.
+    // Config changes made in game. They start from config.yml as it is now, so what was written by hand is kept.
 
-    public boolean addServer(String id, String address, String icon, int slot) {
-        if (!load()) {
-            return false;
+    public enum Edit {
+        DONE,
+        /** config.yml cannot be read or written; the console says why. Nothing was changed. */
+        FAILED,
+        EXISTS, UNKNOWN, SLOT_USED, FULL
+    }
+
+    public Edit addServer(String id, String address, String icon, int slot) {
+        YamlConfiguration c = readConfig();
+        if (c == null) {
+            return Edit.FAILED;
         }
-        FileConfiguration c = getConfig();
+        if (serverKey(c, id) != null) {
+            return Edit.EXISTS;
+        }
+        if (slot >= 0 && parse(c).servers().stream().anyMatch(s -> s.slot() == slot)) {
+            return Edit.SLOT_USED;
+        }
         String base = "servers." + id + ".";
         c.set(base + "address", address);
         c.set(base + "name", "<white>" + id);
@@ -145,22 +157,31 @@ public final class ServerTransferPlugin extends JavaPlugin {
             c.set(base + "slot", slot);
         }
         c.set(base + "lore", List.of("<yellow>Click to join"));
-        return saveAndReload();
+        if (parse(c).server(id).isEmpty()) {
+            return Edit.FULL;
+        }
+        return save(c);
     }
 
-    public boolean removeServer(String id) {
-        if (!load()) {
-            return false;
+    /** Also removes servers that are left out of the menu because of a mistake in their settings. */
+    public Edit removeServer(String id) {
+        YamlConfiguration c = readConfig();
+        if (c == null) {
+            return Edit.FAILED;
         }
-        getConfig().set("servers." + id, null);
-        return saveAndReload();
+        String key = serverKey(c, id);
+        if (key == null) {
+            return Edit.UNKNOWN;
+        }
+        c.set("servers." + key, null);
+        return save(c);
     }
 
-    public boolean saveLayout(int rows, Map<String, Integer> slots) {
-        if (!load()) {
-            return false;
+    public Edit saveLayout(int rows, Map<String, Integer> slots) {
+        YamlConfiguration c = readConfig();
+        if (c == null) {
+            return Edit.FAILED;
         }
-        FileConfiguration c = getConfig();
         c.set("menu.rows", rows);
         ConfigurationSection servers = c.getConfigurationSection("servers");
         if (servers != null) {
@@ -170,18 +191,44 @@ public final class ServerTransferPlugin extends JavaPlugin {
                 }
             });
         }
-        return saveAndReload();
+        return save(c);
     }
 
-    private boolean saveAndReload() {
+    private static PluginConfig parse(ConfigurationSection c) {
+        return PluginConfig.parse(c, ServerTransferPlugin::isItem);
+    }
+
+    private static String serverKey(ConfigurationSection c, String id) {
+        ConfigurationSection servers = c.getConfigurationSection("servers");
+        return servers == null ? null
+                : servers.getKeys(false).stream().filter(k -> k.equalsIgnoreCase(id)).findFirst().orElse(null);
+    }
+
+    private YamlConfiguration readConfig() {
         try {
-            getConfig().save(new File(getDataFolder(), "config.yml"));
+            saveDefaultConfig();
+            YamlConfiguration c = new YamlConfiguration();
+            c.load(new File(getDataFolder(), "config.yml"));
+            if (ConfigMigrator.isLegacy(c)) {
+                migrateIfNeeded();
+                c = new YamlConfiguration();
+                c.load(new File(getDataFolder(), "config.yml"));
+            }
+            return c;
+        } catch (IOException | InvalidConfigurationException | RuntimeException e) {
+            getLogger().severe("Could not read config.yml: " + e);
+            return null;
+        }
+    }
+
+    private Edit save(YamlConfiguration c) {
+        try {
+            c.save(new File(getDataFolder(), "config.yml"));
         } catch (IOException e) {
             getLogger().severe("Could not save config.yml: " + e);
-            reload();
-            return false;
+            return Edit.FAILED;
         }
-        return reload();
+        return reload() ? Edit.DONE : Edit.FAILED;
     }
 
     /** Runs on the main thread, unless the plugin was disabled in the meantime. */

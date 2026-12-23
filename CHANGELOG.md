@@ -6,6 +6,17 @@ All notable changes to this project are documented here. Versions follow
 ## Unreleased
 
 - The title of the menu and the name of the item that opens it are in the language of each player's game, unless you set your own in `config.yml`
+- `/st add` tells you when the address only works for players on the same computer, such as `127.0.0.1`
+- Fixed: the locked menu item could be put into item frames, on armor stands or given to allays, and a new one was handed out afterwards
+- Fixed: teleporting, or riding away in a minecart, did not cancel the countdown
+- Fixed: a server that never finished its status answer left players stuck at "already being moved" until they reconnected
+- Fixed: several servers that do not answer held up the status check of the others
+- Fixed: `/st add` wrote over a server that was in `config.yml` but not loaded, because of a mistake in it or because it was just added by hand
+- Fixed: `/st remove` did not find a server that was left out because of a mistake in its settings
+- Fixed: `/st add` said it had added a server when the menu was already full
+- Fixed: stopping the server while an admin was dragging an icon in `/st edit` left the icon in their inventory
+- Fixed: swords and tools used as icons showed their attack damage before Minecraft 1.21.5
+- Fixed: `language: ja_JP` gave English messages; it is now the same as `ja`
 
 ## 2.0.1 - 2026-12-23
 
