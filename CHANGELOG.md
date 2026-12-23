@@ -5,6 +5,8 @@ All notable changes to this project are documented here. Versions follow
 
 ## Unreleased
 
+## 2.0.2 - 2026-12-23
+
 - The title of the menu and the name of the item that opens it are in the language of each player's game, unless you set your own in `config.yml`
 - `/st add` tells you when the address only works for players on the same computer, such as `127.0.0.1`
 - Fixed: the locked menu item could be put into item frames, on armor stands or given to allays, and a new one was handed out afterwards
