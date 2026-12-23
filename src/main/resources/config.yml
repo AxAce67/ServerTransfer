@@ -8,7 +8,8 @@ config-version: 2
 language: auto
 
 menu:
-  title: "<dark_gray>Server Selector"
+  # Title of the menu. Empty: "Server Selector" in the language of each player's game.
+  title: ""
   # Height of the menu, 1-6. It grows automatically when a server's slot does not fit.
   rows: 1
   # Item for empty slots, e.g. GRAY_STAINED_GLASS_PANE. Leave empty for none.
@@ -38,7 +39,8 @@ join-item:
   material: COMPASS
   # Hotbar slot, 0-8
   slot: 8
-  name: "<aqua><bold>Server Menu</bold> <gray>(Right click)"
+  # Empty: "Server Menu (Right click)" in the language of each player's game.
+  name: ""
   lore: []
   # Players cannot drop or move it, and do not lose it on death.
   locked: true

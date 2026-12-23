@@ -41,6 +41,21 @@ class PluginConfigTest {
         assertEquals(1, c.menu().rows());
         assertEquals(3, c.transfer().countdownSeconds());
         assertTrue(c.servers().isEmpty());
+        assertEquals("", c.menu().title());
+        assertEquals("", c.joinItem().name());
+    }
+
+    @Test
+    void textsFromOlderFilesFollowThePlayerAndOwnTextsStay() throws Exception {
+        PluginConfig old = PluginConfig.parse(yaml("""
+                menu:
+                  title: "<dark_gray>Server Selector"
+                join-item:
+                  name: "<aqua><bold>Server Menu</bold> <gray>(Right click)"
+                """), ITEMS);
+        assertEquals("", old.menu().title());
+        assertEquals("", old.joinItem().name());
+        assertEquals("Worlds", PluginConfig.parse(yaml("menu: {title: Worlds}"), ITEMS).menu().title());
     }
 
     @Test

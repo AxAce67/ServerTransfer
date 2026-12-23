@@ -24,6 +24,7 @@ public record PluginConfig(
     public static final int CURRENT_VERSION = 2;
     public static final int MAX_ROWS = 6;
 
+    /** An empty {@code title} means the usual one, in the language of the player. */
     public record Menu(String title, int rows, String filler, boolean showStatus, boolean showPlayers) {
         public int size() {
             return rows * 9;
@@ -37,8 +38,14 @@ public record PluginConfig(
                            int cooldownSeconds) {
     }
 
+    /** An empty {@code name} means the usual one, in the language of the player. */
     public record JoinItem(boolean enabled, String material, int slot, String name, List<String> lore,
                            boolean locked) {
+    }
+
+    /** A text set by the server's owner; empty when it is missing or still what older versions wrote into the file. */
+    private static String own(String set, String was) {
+        return set == null || set.equals(was) ? "" : set;
     }
 
     public Optional<ServerEntry> server(String id) {
@@ -64,7 +71,7 @@ public record PluginConfig(
         if (needed > rows) {
             rows = needed;
         }
-        Menu menu = new Menu(c.getString("menu.title", "Server Selector"), rows, filler,
+        Menu menu = new Menu(own(c.getString("menu.title"), "<dark_gray>Server Selector"), rows, filler,
                 c.getBoolean("menu.show-status", true), c.getBoolean("menu.show-players", true));
 
         Status status = new Status(Math.max(1, c.getInt("status.refresh-seconds", 5)),
@@ -86,7 +93,7 @@ public record PluginConfig(
             joinSlot = Math.clamp(joinSlot, 0, 8);
         }
         JoinItem joinItem = new JoinItem(joinEnabled, joinMaterial, joinSlot,
-                c.getString("join-item.name", "Server Menu"), c.getStringList("join-item.lore"),
+                own(c.getString("join-item.name"), "<aqua><bold>Server Menu</bold> <gray>(Right click)"), c.getStringList("join-item.lore"),
                 c.getBoolean("join-item.locked", true));
 
         return new PluginConfig(c.getString("language", "auto"), menu, status, transfer, joinItem,

@@ -65,7 +65,7 @@ These are in `plugins/ServerTransfer/config.yml`, with comments.
 | Option | Default | |
 |---|---|---|
 | `language` | `auto` | Language of the messages. `auto` is the language of each player's game |
-| `menu.title` | | Title of the menu |
+| `menu.title` | | Title of the menu. In each player's language if empty |
 | `menu.rows` | `1` | Rows of the menu (1 to 6). It grows if a server does not fit |
 | `menu.filler` | none | Item for empty slots, e.g. `GRAY_STAINED_GLASS_PANE` |
 | `menu.show-status`, `menu.show-players` | `true` | Show whether servers are online, and their players |

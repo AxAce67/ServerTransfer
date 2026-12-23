@@ -65,7 +65,7 @@
 | 項目 | 初期設定 | 内容 |
 |---|---|---|
 | `language` | `auto` | メッセージの言語。`auto` はプレイヤーのゲームの言語 |
-| `menu.title` | | メニューの題名 |
+| `menu.title` | | メニューの題名。空なら、それぞれの人の言語で表示 |
 | `menu.rows` | `1` | メニューの行数（1〜6）。入りきらないときは自動で増える |
 | `menu.filler` | なし | 空いたマスを埋めるアイテム。例: `GRAY_STAINED_GLASS_PANE` |
 | `menu.show-status`、`menu.show-players` | `true` | オンライン状態と人数を出す |

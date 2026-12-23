@@ -62,7 +62,9 @@ public final class Menus implements Listener {
             return;
         }
         SelectorHolder holder = new SelectorHolder(player.getUniqueId(), slots);
-        Inventory inv = Bukkit.createInventory(holder, config.menu().size(), Text.parse(config.menu().title()));
+        Inventory inv = Bukkit.createInventory(holder, config.menu().size(),
+                config.menu().title().isEmpty() ? plugin.messages().get(player, "menu.title")
+                        : Text.parse(config.menu().title()));
         holder.inventory = inv;
         if (!config.menu().filler().isEmpty()) {
             ItemStack filler = Icons.filler(config.menu().filler());

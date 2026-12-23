@@ -37,11 +37,12 @@ public final class JoinItems implements Listener {
                 && item.getItemMeta().getPersistentDataContainer().has(plugin.joinItemKey(), PersistentDataType.BYTE);
     }
 
-    private ItemStack create() {
+    private ItemStack create(Player player) {
         PluginConfig.JoinItem c = plugin.settings().joinItem();
         ItemStack item = new ItemStack(Objects.requireNonNull(Material.matchMaterial(c.material())));
         item.editMeta(meta -> {
-            meta.displayName(Text.item(Text.parse(c.name())));
+            meta.displayName(Text.item(c.name().isEmpty() ? plugin.messages().get(player, "join-item.name")
+                    : Text.parse(c.name())));
             meta.lore(c.lore().stream().map(l -> Text.item(Text.parse(l))).toList());
             meta.getPersistentDataContainer().set(plugin.joinItemKey(), PersistentDataType.BYTE, (byte) 1);
         });
@@ -67,7 +68,7 @@ public final class JoinItems implements Listener {
                 return;
             }
         }
-        inv.setItem(slot, create());
+        inv.setItem(slot, create(player));
     }
 
     private boolean locked() {
