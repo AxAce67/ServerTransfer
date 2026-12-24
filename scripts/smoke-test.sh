@@ -9,7 +9,7 @@
 set -uo pipefail
 
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
-PLUGIN_JAR="$(ls "$ROOT"/build/libs/ServerTransfer-*.jar 2>/dev/null | head -1)"
+PLUGIN_JAR="$(ls -t "$ROOT"/build/libs/ServerTransfer-*.jar 2>/dev/null | head -1)"
 UA="ServerTransfer-smoke-test"
 JAVA="${JAVA:-java}"
 PORT=25611
