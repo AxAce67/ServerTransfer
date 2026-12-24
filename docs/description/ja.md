@@ -51,6 +51,30 @@
 
 他のコマンド、権限、設定は [README](https://github.com/AxAce67/ServerTransfer/blob/main/README.ja.md) にあります。
 
+## 困ったとき
+
+### 移動しようとすると、エラーで切断される
+
+移動先のサーバーの `server.properties` で、`accepts-transfers` を `true` にして再起動します。移動先が Velocity なら、`velocity.toml` の `accepts-transfers` を `true` にします。
+
+### 動いているサーバーが「オフライン」になる
+
+このプラグインを入れたサーバーから、書いたアドレスにつながるかを確かめてください。返事に時間がかかるサーバーなら、`status.timeout-ms`（初期設定は 1500）を大きくします。
+
+プレイヤーからはつながるのに、サーバーからはつながらないこともあります。そのときは `transfer.check-online` を `false` にすると、確かめずに移動させます。
+
+### 自分は移動できるのに、他の人が移動できない
+
+`localhost` や `192.168.` で始まるアドレスを書いていないか、確かめてください。アドレスはそのままプレイヤーに送られるので、外からつながるものが必要です。
+
+### メニューに出ないサーバーがある
+
+そのサーバーの `permission` に権限を書いていると、権限のない人には見えません。全員に見せるときは空にします。
+
+### 移動が途中で止まる
+
+移動するまでの 3 秒間に動いたり、ダメージを受けたりすると、中止になります。`transfer.cancel-on-move` と `transfer.cancel-on-damage` で変えられます。`transfer.countdown-seconds` を `0` にすると、すぐに移動します。
+
 ## 動作環境
 
 - Paper 1.20.5〜26.3、または Purpur などの派生版。Spigot と Folia では動きません

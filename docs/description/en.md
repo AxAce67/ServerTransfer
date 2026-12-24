@@ -51,6 +51,30 @@ Players join the other server as a new connection, so their items and position a
 
 The other commands, the permissions and the settings are in the [README](https://github.com/AxAce67/ServerTransfer#readme).
 
+## Troubleshooting
+
+### Players are disconnected with an error
+
+Set `accepts-transfers` to `true` in `server.properties` of the server they are sent to, and restart it. If that server is a Velocity proxy, set `accepts-transfers` to `true` in `velocity.toml`.
+
+### A running server is shown as offline
+
+Check that the server with this plugin can reach the address you wrote. If the other server is slow to answer, raise `status.timeout-ms` (1500 by default).
+
+Sometimes players can reach a server that your server cannot. In that case set `transfer.check-online` to `false`, and players are sent without a check.
+
+### I can move, but others cannot
+
+Check that the address is not `localhost` or one starting with `192.168.`. It is sent to players as written, so it has to be one that works from outside.
+
+### A server is missing from the menu
+
+If `permission` is set for that server, players without the permission do not see it. Leave it empty to show the server to everyone.
+
+### The move stops halfway
+
+Moving or taking damage during the 3 seconds before the move cancels it. You can change this with `transfer.cancel-on-move` and `transfer.cancel-on-damage`. With `transfer.countdown-seconds: 0`, players move at once.
+
 ## Requirements
 
 - Paper 1.20.5 to 26.3, or a fork such as Purpur. It does not run on Spigot or Folia
