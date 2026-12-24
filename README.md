@@ -4,7 +4,7 @@
 
 # ServerTransfer
 
-Move players to other servers from a menu, no proxy needed (Minecraft, Paper / Purpur)
+Moves players to other servers from a menu, without a proxy (Minecraft plugin, Paper / Purpur)
 
 [![build](https://img.shields.io/github/actions/workflow/status/AxAce67/ServerTransfer/ci.yml?branch=main&label=build)](https://github.com/AxAce67/ServerTransfer/actions/workflows/ci.yml) [![release](https://img.shields.io/github/v/release/AxAce67/ServerTransfer?include_prereleases&label=release)](https://github.com/AxAce67/ServerTransfer/releases) [![license](https://img.shields.io/github/license/AxAce67/ServerTransfer)](LICENSE)<br>
 ![Minecraft](https://img.shields.io/badge/Minecraft-1.20.5%E2%80%9326.3-62B47A) ![server](https://img.shields.io/badge/server-Paper%20%7C%20Purpur-1E88E5) ![Java](https://img.shields.io/badge/Java-21%2B-E76F00)
