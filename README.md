@@ -6,14 +6,14 @@
 
 Move players to other servers from a menu, no proxy needed (Minecraft, Paper / Purpur)
 
-[![build](https://img.shields.io/github/actions/workflow/status/AxAce67/ServerTransfer/ci.yml?branch=main&label=build)](https://github.com/AxAce67/ServerTransfer/actions/workflows/ci.yml) [![release](https://img.shields.io/github/v/release/AxAce67/ServerTransfer?include_prereleases&label=release)](https://github.com/AxAce67/ServerTransfer/releases) [![Modrinth](https://img.shields.io/modrinth/dt/servertransfer?logo=modrinth&label=Modrinth&color=00AF5C)](https://modrinth.com/plugin/servertransfer) [![license](https://img.shields.io/github/license/AxAce67/ServerTransfer)](LICENSE)<br>
+[![build](https://img.shields.io/github/actions/workflow/status/AxAce67/ServerTransfer/ci.yml?branch=main&label=build)](https://github.com/AxAce67/ServerTransfer/actions/workflows/ci.yml) [![release](https://img.shields.io/github/v/release/AxAce67/ServerTransfer?include_prereleases&label=release)](https://github.com/AxAce67/ServerTransfer/releases) [![license](https://img.shields.io/github/license/AxAce67/ServerTransfer)](LICENSE)<br>
 ![Minecraft](https://img.shields.io/badge/Minecraft-1.20.5%E2%80%9326.3-62B47A) ![server](https://img.shields.io/badge/server-Paper%20%7C%20Purpur-1E88E5) ![Java](https://img.shields.io/badge/Java-21%2B-E76F00)
 
 **English** | [日本語](README.ja.md)
 
 </div>
 
-Download: [Modrinth](https://modrinth.com/plugin/servertransfer) · [CraftShelf](https://shelf.aki.sh/en/p/servertransfer) · [GitHub Releases](https://github.com/AxAce67/ServerTransfer/releases)
+Download: [CraftShelf](https://shelf.aki.sh/en/p/servertransfer) · [GitHub Releases](https://github.com/AxAce67/ServerTransfer/releases)
 
 Players pick a server from a menu and are moved there. It uses Minecraft's own transfer feature (1.20.5 and newer), so you do not need a proxy such as BungeeCord or Velocity.
 
