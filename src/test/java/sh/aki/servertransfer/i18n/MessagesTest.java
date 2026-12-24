@@ -65,6 +65,26 @@ class MessagesTest {
         assertTrue(c.toString().contains("green"));
     }
 
+    /** The console shows a command it cannot click, and no marks that its font may lack. */
+    @Test
+    void buttonsCarryTheirCommand() {
+        Component c = Messages.render("<ok>Done {0} <button:'/x go {0}':'Go'>", 3);
+        assertEquals("✔ Done 3 [Go]", PlainTextComponentSerializer.plainText().serialize(c));
+        assertTrue(c.toString().contains("/x go 3"), c.toString());
+    }
+
+    @Test
+    void everyMessageParses() throws IOException {
+        Pattern left = Pattern.compile("<(/?(ok|warn|no|info|row|cmd|suggest|button|fill|gray|dark_gray|white|green|red|yellow|gold|aqua|b)\\b|arg)|\\{\\d");
+        for (String lang : Messages.BUNDLED) {
+            for (Map.Entry<String, String> e : Messages.bundled(lang).entrySet()) {
+                String text = PlainTextComponentSerializer.plainText()
+                        .serialize(Messages.render(e.getValue(), 0, 1, 2, 3, 4, 5, 6, 7, 8));
+                assertTrue(!left.matcher(text).find(), lang + " " + e.getKey() + ": " + text);
+            }
+        }
+    }
+
     private static TreeSet<String> args(String template) {
         TreeSet<String> s = new TreeSet<>();
         Matcher m = ARG.matcher(template);

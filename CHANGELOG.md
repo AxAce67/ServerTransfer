@@ -5,6 +5,9 @@ All notable changes to this project are documented here. Versions follow
 
 ## Unreleased
 
+- New look for the chat: a mark shows whether something worked, lists and help are easier to read, and commands can be clicked
+- `/st list` has a button to join each server
+
 ## 2.0.2 - 2026-12-23
 
 - The title of the menu and the name of the item that opens it are in the language of each player's game, unless you set your own in `config.yml`

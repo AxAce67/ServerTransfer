@@ -129,7 +129,8 @@ public final class StCommand implements TabExecutor {
         Messages m = plugin.messages();
         Component name = Text.parse(s.name(), Map.of("online", "-", "max", "-", "ping", "-"));
         Component line = status.online()
-                ? m.get(sender, "list.online", name, status.players(), status.maxPlayers(), status.latencyMs())
+                ? m.get(sender, "list.online", name, status.players(), status.maxPlayers(), status.latencyMs(),
+                        sender instanceof Player ? m.get(sender, "button.join", s.id()) : Component.empty())
                 : m.get(sender, "list.offline", name);
         if (sender instanceof Player) {
             line = line.clickEvent(ClickEvent.runCommand("/st " + s.id()))
