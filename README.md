@@ -65,6 +65,7 @@ These are in `plugins/ServerTransfer/config.yml`, with comments.
 | Option | Default | |
 |---|---|---|
 | `language` | `auto` | Language of the messages. `auto` is the language of each player's game |
+| `update-check` | `true` | Tell admins and the console when a new version is out |
 | `menu.title` | | Title of the menu. In each player's language if empty |
 | `menu.rows` | `1` | Rows of the menu (1 to 6). It grows if a server does not fit |
 | `menu.filler` | none | Item for empty slots, e.g. `GRAY_STAINED_GLASS_PANE` |
@@ -112,6 +113,7 @@ Just replace the jar. The old `config.yml` is converted on the first start and k
 - Java 21 or newer
 - Messages are in English and Japanese, in the language of each player's game
 - Sends anonymous usage statistics (server version, number of players and the like) to [bStats](https://bstats.org). To turn it off, set `enabled: false` in `plugins/bStats/config.yml`
+- Asks [CraftShelf](https://shelf.aki.sh) twice a day whether a new version is out. It sends only the versions of this plugin and of Minecraft. To turn it off, set `update-check: false` in `config.yml`
 
 ## Building
 

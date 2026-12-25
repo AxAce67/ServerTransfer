@@ -65,6 +65,7 @@
 | 項目 | 初期設定 | 内容 |
 |---|---|---|
 | `language` | `auto` | メッセージの言語。`auto` はプレイヤーのゲームの言語 |
+| `update-check` | `true` | 新しい版が出たことを、管理者とコンソールに知らせる |
 | `menu.title` | | メニューの題名。空なら、それぞれの人の言語で表示 |
 | `menu.rows` | `1` | メニューの行数（1〜6）。入りきらないときは自動で増える |
 | `menu.filler` | なし | 空いたマスを埋めるアイテム。例: `GRAY_STAINED_GLASS_PANE` |
@@ -112,6 +113,7 @@ jar を入れ替えるだけです。古い `config.yml` は最初の起動で�
 - Java 21 以降
 - メッセージは日本語と英語。プレイヤーのゲームの言語に合わせます
 - サーバーのバージョンや人数などの統計を、匿名で [bStats](https://bstats.org) に送ります。止めるには `plugins/bStats/config.yml` で `enabled: false` にします
+- 新しい版があるかを、1 日 2 回 [CraftShelf](https://shelf.aki.sh) に問い合わせます。送るのは、このプラグインと Minecraft のバージョンだけです。止めるには `config.yml` で `update-check: false` にします
 
 ## ビルド
 

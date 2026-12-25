@@ -62,6 +62,7 @@ public final class ServerTransferPlugin extends JavaPlugin {
 
         getServer().getScheduler().runTaskTimer(this, menus::tick, 20L, 20L);
         getServer().getOnlinePlayers().forEach(joinItems::apply);
+        getServer().getPluginManager().registerEvents(new Updates(this), this);
         new Metrics(this, 36201);
     }
 
