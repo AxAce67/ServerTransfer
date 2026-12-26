@@ -21,7 +21,7 @@ Players pick a server from a menu and are moved there. It uses Minecraft's own t
 
 ## Features
 
-- The menu shows whether each server is online, how many players it has, and its ping
+- The menu shows whether each server is online and how many players it has. `/st list` also shows the ping
 - A 3-second countdown runs before the move. Moving or taking damage cancels it
 - Players are not sent to a server that does not answer
 - `/st <server>` moves you without the menu. `/st send` works from NPCs and command blocks too

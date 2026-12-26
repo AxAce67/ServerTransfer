@@ -22,7 +22,7 @@ Admins drag the icons into place with `/st edit`. Closing it saves.
 
 ## Features
 
-- The menu shows whether each server is online, how many players it has, and its ping
+- The menu shows whether each server is online and how many players it has. `/st list` also shows the ping
 - `/st <server>` moves you without the menu. `/st send` works from NPCs and command blocks too
 - Add, remove and arrange servers in the game
 - An item in the hotbar can open the menu (off by default)
