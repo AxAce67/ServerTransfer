@@ -6,11 +6,11 @@ Players pick a server from a menu and are moved there. It uses Minecraft's own t
 
 Open the menu with `/st` and pick one. `/st list` shows the servers in chat, and clicking one takes you there.
 
-![The servers listed in chat](https://shelf.aki.sh/media/34d43086d1243f00538ee9851546b18a68256be8149b5c855f3a0ba773bbeeeb)
+![The servers listed in chat](../images/list.webp)
 
 ### Move
 
-![The countdown before a move](https://shelf.aki.sh/media/f476d7f44844dee81a68a324171486392fd18da176ecf630c7da761394b85474)
+![The countdown before a move](../images/countdown.webp)
 
 A 3-second countdown runs before the move. Moving or taking damage cancels it. Players are not sent to a server that does not answer.
 
