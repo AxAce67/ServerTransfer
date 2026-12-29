@@ -15,7 +15,7 @@
 
 ダウンロード: [CraftShelf](https://shelf.aki.sh/p/servertransfer) · [GitHub Releases](https://github.com/AxAce67/ServerTransfer/releases)
 
-プレイヤーがメニューからサーバーを選ぶと、そのサーバーへ移動します。Minecraft の転送機能（1.20.5 以降）を使うので、BungeeCord や Velocity のようなプロキシは不要です。
+`/st` で行き先を選ぶと、Minecraft の転送機能で別のサーバーへ移動できます。Minecraft 1.20.5 以降で使え、BungeeCord や Velocity は不要です。
 
 <img src=".github/images/ja/menu.jpg" width="100%" alt="サーバーを選ぶメニュー">
 
@@ -38,6 +38,31 @@
 3. `/st` でメニューを開きます。並べ替えは `/st edit` です。名前や説明は `plugins/ServerTransfer/config.yml` で変え、`/st reload` で反映します。
 
 移動先には新しく接続するので、持ち物や位置は移動先のサーバーのものになります。
+
+### 移動の取り消しを試す
+
+初期設定では、行き先を選んでから 3 秒以内に動くと、元のサーバーに残ります。すぐに移動したい場合は `transfer.countdown-seconds` を `0` にします。
+
+![移動の取り消しを試す](docs/images/cancel.gif)
+
+### 村のサーバーへ移動する
+
+`/st` を開き、オンラインの `Village` を選びます。初期設定では 3 秒間その場で待つと接続先が切り替わります。行き先の名前と人数は `/st list` でも確認できます。
+
+撮影ではローカルの Paper サーバー 2 台を使い、接続後に村を見渡せる位置へカメラを移しました。実際の到着地点は移動先のサーバーが決めます。
+
+<details>
+<summary>実演を見る　村のサーバーへ移動する</summary>
+
+![エメラルドを選び、3秒待って別サーバーの村へ移動](docs/images/travel.gif)
+
+</details>
+
+### ロビーに移動できるか確かめる
+
+1. `/st list` で登録した `lobby` の応答を確認します。
+2. `/st lobby` で移動します。初期設定では、カウントダウンが終わるまでその場に立ってください。
+3. 一覧ではオンラインなのに移動すると切断される場合は、ロビー側の `server.properties` で `accepts-transfers=true` を確認します。
 
 ## コマンドと権限
 

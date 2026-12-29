@@ -15,7 +15,7 @@ Moves players to other servers from a menu, without a proxy (Minecraft plugin, P
 
 Download: [CraftShelf](https://shelf.aki.sh/en/p/servertransfer) · [GitHub Releases](https://github.com/AxAce67/ServerTransfer/releases)
 
-Players pick a server from a menu and are moved there. It uses Minecraft's own transfer feature (1.20.5 and newer), so you do not need a proxy such as BungeeCord or Velocity.
+Open `/st` and choose a destination to switch servers. ServerTransfer uses the transfer feature in Minecraft 1.20.5 and later, so you can run it without BungeeCord or Velocity.
 
 <img src=".github/images/en/menu.jpg" width="100%" alt="The server menu">
 
@@ -38,6 +38,31 @@ Players pick a server from a menu and are moved there. It uses Minecraft's own t
 3. Open the menu with `/st`. Arrange it with `/st edit`. Change names and descriptions in `plugins/ServerTransfer/config.yml`, then run `/st reload`.
 
 Players join the other server as a new connection, so their items and position are the ones they have there.
+
+### Test the countdown
+
+With the default settings, take a step during the three-second countdown to stay on the current server. Set `transfer.countdown-seconds` to `0` for immediate transfers.
+
+![Test the countdown](docs/images/cancel.gif)
+
+### Travel to the village server
+
+Open `/st` and choose the online server called `Village`. With the default countdown, stand still for three seconds to transfer. You can also check destinations and player counts with `/st list`.
+
+The recording uses two local Paper servers. We moved the camera above the village after connecting. The destination server determines where you arrive.
+
+<details>
+<summary>Watch · Travel to the village server</summary>
+
+![Selecting the emerald and waiting three seconds to join a second server](docs/images/travel.gif)
+
+</details>
+
+### Test the lobby entry
+
+1. Use `/st list` to check whether the server registered as `lobby` responds.
+2. Run `/st lobby` and stay still until the countdown finishes.
+3. If the lobby appears online but the transfer disconnects you, check `accepts-transfers=true` in the lobby’s `server.properties`.
 
 ## Commands and permissions
 

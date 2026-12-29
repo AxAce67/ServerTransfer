@@ -1,24 +1,28 @@
-Players pick a server from a menu and are moved there. It uses Minecraft's own transfer feature (1.20.5 and newer), so you do not need a proxy such as BungeeCord or Velocity.
+Open `/st` and choose a destination to switch servers. ServerTransfer uses the transfer feature in Minecraft 1.20.5 and later, so you can run it without BungeeCord or Velocity.
 
-## How a move works
+## Switching servers
 
-### Pick a server
+### Travel to the village server
 
-Open the menu with `/st` and pick one. `/st list` shows the servers in chat, and clicking one takes you there.
+![Selecting the emerald and waiting three seconds to join a second server](../images/travel.gif)
 
-![The servers listed in chat](../images/list.webp)
+Choose the online destination `Village` in `/st` and wait three seconds to connect. We moved the camera above the village after joining. The destination server sets your arrival point.
 
-### Move
+### Cancel a transfer
 
-![The countdown before a move](../images/countdown.webp)
+![Choosing a destination and moving during the countdown to cancel](../images/cancel.gif)
 
-A 3-second countdown runs before the move. Moving or taking damage cancels it. Players are not sent to a server that does not answer.
+Picked the wrong server? Take a step during the countdown to cancel. By default you have three seconds, and taking damage also cancels the transfer.
 
-### Arrange the menu
+### Rearrange the menu
 
 ![Arranging the menu](https://shelf.aki.sh/media/b06503d3b494fa8559edead6677074e4737ff16a249092623c5e775e4056b435)
 
-Admins drag the icons into place with `/st edit`. Closing it saves.
+Run `/st edit` as an admin and drag frequently used destinations to the top row. Close the menu to save the layout.
+
+### What happens to my inventory?
+
+You arrive with the position and inventory saved on the destination server. ServerTransfer leaves your gear on the server you came from.
 
 ## Features
 
