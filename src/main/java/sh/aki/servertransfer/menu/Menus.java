@@ -37,6 +37,7 @@ public final class Menus implements Listener {
 
     private final ServerTransferPlugin plugin;
     private final List<SelectorHolder> openMenus = new ArrayList<>();
+    private long revision;
     private final List<EditorHolder> openEditors = new ArrayList<>();
 
     public Menus(ServerTransferPlugin plugin) {
@@ -127,7 +128,7 @@ public final class Menus implements Listener {
             plugin.messages().send(player, "editor.too-small", config.servers().size(), needed);
             return;
         }
-        EditorHolder holder = new EditorHolder(player.getUniqueId(), rows);
+        EditorHolder holder = new EditorHolder(player.getUniqueId(), rows, revision);
         Inventory inv = Bukkit.createInventory(holder, rows * 9, plugin.messages().get(player, "editor.title"));
         holder.inventory = inv;
         List<ServerEntry> overflow = new ArrayList<>();
@@ -183,6 +184,10 @@ public final class Menus implements Listener {
         inv.clear();
         plugin.sync(() -> {
             removeEditorIcons(player);
+            if (holder.revision != revision) {
+                plugin.messages().send(player, "editor.stale");
+                return;
+            }
             ServerTransferPlugin.Edit result = plugin.saveLayout(holder.rows, slots);
             plugin.messages().send(player, result == ServerTransferPlugin.Edit.DONE ? "editor.saved" : "error.config");
         });
@@ -261,6 +266,7 @@ public final class Menus implements Listener {
     }
 
     public void closeAll() {
+        revision++;
         for (SelectorHolder h : List.copyOf(openMenus)) {
             Player p = Bukkit.getPlayer(h.viewer);
             if (p != null) {
@@ -269,12 +275,13 @@ public final class Menus implements Listener {
         }
         openMenus.clear();
         for (EditorHolder h : List.copyOf(openEditors)) {
+            openEditors.remove(h);
             Player p = Bukkit.getPlayer(h.viewer);
             if (p != null) {
-                if (!plugin.isEnabled()) {
-                    removeEditorIcons(p); // the close event no longer reaches this plugin
-                }
+                removeEditorIcons(p);
+                h.inventory.clear();
                 p.closeInventory();
+                if (plugin.isEnabled()) plugin.messages().send(p, "editor.stale");
             }
         }
     }

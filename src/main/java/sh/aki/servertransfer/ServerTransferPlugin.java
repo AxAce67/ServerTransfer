@@ -90,6 +90,7 @@ public final class ServerTransferPlugin extends JavaPlugin {
             PluginConfig parsed = parse(getConfig());
             Messages loaded = Messages.load(parsed.language(), getDataFolder().toPath().resolve("lang"));
             parsed.warnings().forEach(w -> getLogger().warning("config.yml: " + w));
+            if (transfers != null) transfers.cancelAll();
             settings = parsed;
             messages = loaded;
             statuses.setTimeout(parsed.status().timeoutMs());

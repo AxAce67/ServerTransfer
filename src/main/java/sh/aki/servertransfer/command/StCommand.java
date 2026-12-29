@@ -15,7 +15,6 @@ import sh.aki.servertransfer.config.PluginConfig;
 import sh.aki.servertransfer.config.ServerEntry;
 import sh.aki.servertransfer.i18n.Messages;
 import sh.aki.servertransfer.menu.Menus;
-import sh.aki.servertransfer.net.ServerAddress;
 import sh.aki.servertransfer.net.ServerStatus;
 import sh.aki.servertransfer.text.Text;
 
@@ -25,7 +24,6 @@ import java.util.Locale;
 import java.util.Map;
 import java.util.Optional;
 import java.util.concurrent.CompletableFuture;
-import java.util.regex.Pattern;
 import java.util.stream.Stream;
 
 /** {@code /st}: menu, direct transfer, and the admin commands. */
@@ -33,9 +31,6 @@ public final class StCommand implements TabExecutor {
 
     private static final String USE = "servertransfer.use";
     private static final String ADMIN = "servertransfer.admin";
-    private static final List<String> PLAYER_SUBS = List.of("help", "list");
-    private static final List<String> ADMIN_SUBS = List.of("send", "add", "remove", "edit", "reload");
-    private static final Pattern ID = Pattern.compile("[a-z0-9_-]{1,32}");
 
     private final ServerTransferPlugin plugin;
 
@@ -59,7 +54,7 @@ public final class StCommand implements TabExecutor {
             return true;
         }
         String sub = args[0].toLowerCase(Locale.ROOT);
-        if (ADMIN_SUBS.contains(sub) && !sender.hasPermission(ADMIN)) {
+        if (ServerArguments.ADMIN_SUBS.contains(sub) && !sender.hasPermission(ADMIN)) {
             m.send(sender, "error.no-permission");
             return true;
         }
@@ -89,7 +84,7 @@ public final class StCommand implements TabExecutor {
         m.send(sender, "help.header", plugin.getPluginMeta().getVersion());
         Stream.of("menu", "server", "list", "help").forEach(k -> m.send(sender, "help." + k));
         if (sender.hasPermission(ADMIN)) {
-            ADMIN_SUBS.forEach(k -> m.send(sender, "help." + k));
+            ServerArguments.ADMIN_SUBS.forEach(k -> m.send(sender, "help." + k));
         }
     }
 
@@ -175,30 +170,14 @@ public final class StCommand implements TabExecutor {
 
     private void add(CommandSender sender, String[] args) {
         Messages m = plugin.messages();
-        if (args.length < 3) {
-            m.send(sender, "usage.add");
+        var parsed = ServerArguments.parseAdd(args);
+        if (parsed instanceof ServerArguments.Error error) {
+            m.send(sender, error.key(), (Object[]) error.args());
             return;
         }
-        String id = args[1].toLowerCase(Locale.ROOT);
-        if (!ID.matcher(id).matches() || PLAYER_SUBS.contains(id) || ADMIN_SUBS.contains(id)) {
-            m.send(sender, "add.bad-id", id);
-            return;
-        }
-        ServerAddress address;
-        try {
-            address = ServerAddress.parse(args[2]);
-        } catch (IllegalArgumentException e) {
-            m.send(sender, "add.bad-address", args[2], e.getMessage());
-            return;
-        }
-        int slot = -1;
-        if (args.length >= 4) {
-            slot = parseInt(args[3], -1);
-            if (slot < 0 || slot >= PluginConfig.MAX_ROWS * 9) {
-                m.send(sender, "add.bad-slot", args[3]);
-                return;
-            }
-        }
+        var target = (ServerArguments.Target) parsed;
+        String id = target.id();
+        int slot = target.slot();
         String icon = "GRASS_BLOCK";
         if (sender instanceof Player p) {
             ItemStack hand = p.getInventory().getItemInMainHand();
@@ -206,14 +185,14 @@ public final class StCommand implements TabExecutor {
                 icon = hand.getType().name();
             }
         }
-        switch (plugin.addServer(id, args[2], icon, slot)) {
+        switch (plugin.addServer(id, target.address(), icon, slot)) {
             case EXISTS -> m.send(sender, "add.exists", id);
             case SLOT_USED -> m.send(sender, "add.slot-used", slot);
             case FULL -> m.send(sender, "add.full");
             case DONE -> {
-                m.send(sender, "add.done", id, args[2]);
-                if (address.isLoopback()) {
-                    m.send(sender, "add.loopback", args[2]);
+                m.send(sender, "add.done", id, target.address());
+                if (target.loopback()) {
+                    m.send(sender, "add.loopback", target.address());
                 }
             }
             default -> m.send(sender, "error.config");
@@ -240,21 +219,13 @@ public final class StCommand implements TabExecutor {
         }
         int rows = plugin.settings().menu().rows();
         if (args.length >= 2) {
-            rows = parseInt(args[1], -1);
+            rows = ServerArguments.number(args[1]);
             if (rows < 1 || rows > PluginConfig.MAX_ROWS) {
                 plugin.messages().send(sender, "usage.edit");
                 return;
             }
         }
         plugin.menus().openEditor(player, rows);
-    }
-
-    private static int parseInt(String s, int fallback) {
-        try {
-            return Integer.parseInt(s);
-        } catch (NumberFormatException e) {
-            return fallback;
-        }
     }
 
     @Override
@@ -265,9 +236,9 @@ public final class StCommand implements TabExecutor {
         boolean admin = sender.hasPermission(ADMIN);
         List<String> options = new ArrayList<>();
         if (args.length == 1) {
-            options.addAll(PLAYER_SUBS);
+            options.addAll(ServerArguments.PLAYER_SUBS);
             if (admin) {
-                options.addAll(ADMIN_SUBS);
+                options.addAll(ServerArguments.ADMIN_SUBS);
             }
             options.addAll(serverIds(sender));
         } else if (admin) {

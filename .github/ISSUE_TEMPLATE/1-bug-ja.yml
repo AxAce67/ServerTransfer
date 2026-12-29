@@ -23,7 +23,7 @@ body:
     attributes:
       label: "ServerTransfer のバージョン"
       description: "`/version ServerTransfer` で出ます。"
-      placeholder: "2.2.0"
+      placeholder: "2.2.1"
     validations:
       required: true
   - type: input

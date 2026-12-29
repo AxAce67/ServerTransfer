@@ -3,6 +3,14 @@
 All notable changes to this project are documented here. Versions follow
 [Semantic Versioning](https://semver.org/).
 
+## 2.2.1 - 2026-12-30
+
+### Fixed
+
+- Saving a menu left open during a reload could undo changes to the server list
+- A transfer countdown could still send a player to the old destination after a reload
+- A late status reply could replace a newer result
+
 ## 2.2.0 - 2026-12-25
 
 ### Added

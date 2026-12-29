@@ -129,14 +129,13 @@ public final class TransferService implements Listener {
         if (p.countdown != null) {
             p.countdown.cancel();
         }
-        pending.remove(player.getUniqueId());
-        if (!player.isOnline()) {
+        if (!pending.remove(player.getUniqueId(), p) || !player.isOnline()) {
             return;
         }
-        lastTransfer.put(player.getUniqueId(), System.currentTimeMillis());
         player.sendActionBar(plugin.messages().get(player, "transfer.sending", name(p.server)));
         sound(player, "entity.enderman.teleport", 1f);
         player.transfer(p.server.address().host(), p.server.address().port());
+        lastTransfer.put(player.getUniqueId(), System.currentTimeMillis());
         plugin.getLogger().info(player.getName() + " -> " + p.server.id() + " (" + p.server.address() + ")");
     }
 

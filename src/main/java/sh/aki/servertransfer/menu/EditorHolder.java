@@ -10,11 +10,13 @@ final class EditorHolder implements InventoryHolder {
 
     final UUID viewer;
     final int rows;
+    final long revision;
     Inventory inventory;
 
-    EditorHolder(UUID viewer, int rows) {
+    EditorHolder(UUID viewer, int rows, long revision) {
         this.viewer = viewer;
         this.rows = rows;
+        this.revision = revision;
     }
 
     @Override
