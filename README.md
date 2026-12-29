@@ -43,7 +43,7 @@ Players join the other server as a new connection, so their items and position a
 
 With the default settings, take a step during the three-second countdown to stay on the current server. Set `transfer.countdown-seconds` to `0` for immediate transfers.
 
-![Test the countdown](docs/images/cancel.gif)
+![Test the countdown](docs/images/cancel-en.gif)
 
 ### Travel to the village server
 
@@ -54,7 +54,7 @@ The recording uses two local Paper servers. We moved the camera above the villag
 <details>
 <summary>Watch · Travel to the village server</summary>
 
-![Selecting the emerald and waiting three seconds to join a second server](docs/images/travel.gif)
+![Selecting the emerald and waiting three seconds to join a second server](docs/images/travel-en.gif)
 
 </details>
 

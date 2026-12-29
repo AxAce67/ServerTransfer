@@ -4,19 +4,19 @@ Open `/st` and choose a destination to switch servers. ServerTransfer uses the t
 
 ### Travel to the village server
 
-![Selecting the emerald and waiting three seconds to join a second server](../images/travel.gif)
+![Selecting the emerald and waiting three seconds to join a second server](../images/travel-en.gif)
 
 Choose the online destination `Village` in `/st` and wait three seconds to connect. We moved the camera above the village after joining. The destination server sets your arrival point.
 
 ### Cancel a transfer
 
-![Choosing a destination and moving during the countdown to cancel](../images/cancel.gif)
+![Choosing a destination and moving during the countdown to cancel](../images/cancel-en.gif)
 
 Picked the wrong server? Take a step during the countdown to cancel. By default you have three seconds, and taking damage also cancels the transfer.
 
 ### Rearrange the menu
 
-![Arranging the menu](https://shelf.aki.sh/media/b06503d3b494fa8559edead6677074e4737ff16a249092623c5e775e4056b435)
+![Arranging the menu](../images/edit-en.webp)
 
 Run `/st edit` as an admin and drag frequently used destinations to the top row. Close the menu to save the layout.
 

@@ -43,7 +43,7 @@
 
 初期設定では、行き先を選んでから 3 秒以内に動くと、元のサーバーに残ります。すぐに移動したい場合は `transfer.countdown-seconds` を `0` にします。
 
-![移動の取り消しを試す](docs/images/cancel.gif)
+![移動の取り消しを試す](docs/images/cancel-ja.gif)
 
 ### 村のサーバーへ移動する
 
@@ -54,7 +54,7 @@
 <details>
 <summary>実演を見る　村のサーバーへ移動する</summary>
 
-![エメラルドを選び、3秒待って別サーバーの村へ移動](docs/images/travel.gif)
+![エメラルドを選び、3秒待って別サーバーの村へ移動](docs/images/travel-ja.gif)
 
 </details>
 
