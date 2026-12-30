@@ -23,7 +23,7 @@ body:
     attributes:
       label: "ServerTransfer version"
       description: "`/version ServerTransfer` shows it."
-      placeholder: "2.2.1"
+      placeholder: "2.2.2"
     validations:
       required: true
   - type: input
