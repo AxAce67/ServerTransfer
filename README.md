@@ -41,7 +41,7 @@ Players join the other server as a new connection, so their items and position a
 
 ### Test the countdown
 
-With the default settings, take a step during the three-second countdown to stay on the current server. Set `transfer.countdown-seconds` to `0` for immediate transfers.
+With the default settings, walk onto another block or jump during the three-second countdown to stay on the current server. Set `transfer.countdown-seconds` to `0` for immediate transfers.
 
 ![Test the countdown](docs/images/cancel-en.gif)
 

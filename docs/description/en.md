@@ -12,7 +12,7 @@ Choose the online destination `Village` in `/st` and wait three seconds to conne
 
 ![Choosing a destination and moving during the countdown to cancel](../images/cancel-en.gif)
 
-Picked the wrong server? Take a step during the countdown to cancel. By default you have three seconds, and taking damage also cancels the transfer.
+Picked the wrong server? Walk onto another block or jump during the countdown to cancel. By default you have three seconds, and taking damage also cancels the transfer.
 
 ### Rearrange the menu
 
