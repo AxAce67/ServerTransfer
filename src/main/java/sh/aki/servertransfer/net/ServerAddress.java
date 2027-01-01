@@ -77,7 +77,20 @@ public record ServerAddress(String host, int port, boolean portGiven) {
 
     /** The computer it is used on: for a player, their own. */
     public boolean isLoopback() {
-        return host.equals("localhost") || host.equals("::1") || (isIpLiteral() && host.startsWith("127."));
+        String literal = host.endsWith(".") ? host.substring(0, host.length() - 1) : host;
+        if (literal.equalsIgnoreCase("localhost")) return true;
+        // Only parse numeric literals. Never resolve user-supplied DNS names for a warning.
+        if (!literal.contains(":")) {
+            if (!literal.matches("127(?:[.][0-9]{1,3}){3}")) return false;
+            for (String octet : literal.split("[.]")) if (Integer.parseInt(octet) > 255) return false;
+            return true;
+        }
+        if (!literal.matches("[0-9a-fA-F:.]+")) return false;
+        try {
+            return java.net.InetAddress.getByName(literal).isLoopbackAddress();
+        } catch (java.net.UnknownHostException invalid) {
+            return false;
+        }
     }
 
     @Override

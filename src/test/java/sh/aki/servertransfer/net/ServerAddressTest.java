@@ -46,4 +46,14 @@ class ServerAddressTest {
         }
         assertThrows(IllegalArgumentException.class, () -> ServerAddress.parse(null));
     }
+
+    @org.junit.jupiter.api.Test
+    void loopbackVariants() {
+        assertTrue(ServerAddress.parse("[0:0:0:0:0:0:0:1]").isLoopback());
+        assertTrue(ServerAddress.parse("localhost.").isLoopback());
+        assertTrue(ServerAddress.parse("127.0.0.2").isLoopback());
+        assertFalse(ServerAddress.parse("127.example.org").isLoopback());
+        assertFalse(ServerAddress.parse("127.999.1.1").isLoopback());
+        assertTrue(ServerAddress.parse("[::ffff:127.0.0.1]").isLoopback());
+    }
 }
